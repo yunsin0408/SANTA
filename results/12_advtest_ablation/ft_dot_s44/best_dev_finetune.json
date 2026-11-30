@@ -1,0 +1,10 @@
+{
+  "best_checkpoint": "/workspace/SANTA_v2/runs/xml/advtest/ft_dot_s44/finetune/checkpoints",
+  "best_dev_mrr": 0.5523885844271184,
+  "per_checkpoint": {
+    "/workspace/SANTA_v2/runs/xml/advtest/ft_dot_s44/finetune/checkpoints": 0.5523885844271184,
+    "/workspace/SANTA_v2/runs/xml/advtest/ft_dot_s44/finetune/checkpoints/checkpoint-21000": 0.549971791195036,
+    "/workspace/SANTA_v2/runs/xml/advtest/ft_dot_s44/finetune/checkpoints/checkpoint-22000": 0.551589020410852,
+    "/workspace/SANTA_v2/runs/xml/advtest/ft_dot_s44/finetune/checkpoints/checkpoint-23000": 0.5520172039137191
+  }
+}

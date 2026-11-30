@@ -1,0 +1,5 @@
+{
+  "eval_mrr": 0.48806198938688244,
+  "trec_save_path": "/workspace/SANTA_v2/runs/xml/advtest/ft_temp005_s43/retrieve/test_inference.trec",
+  "qrels_path": "/workspace/SANTA_v2/data/xml/retrieval_advtest/advtest/qrels.test.tsv"
+}

@@ -45,8 +45,10 @@ best_dev() {  # <checkpoints dir> <results json>
   $PY xml_best_dev/evaluate_xml_finetune.py --model_path $1 --corpus_path $ADV/corpus.dev.jsonl \
     --query_path $ADV/queries.dev.jsonl --qrels_path $ADV/qrels.dev.tsv $LEN_ARGS --results_path $2
 }
-resume_arg() {  # <checkpoints dir> -> --resume_from_checkpoint <latest checkpoint-N>, if an interrupted run left one
-  local last=$(ls -d $1/checkpoint-* 2>/dev/null | sort -t- -k2 -n | tail -1)
+resume_arg() {  # <checkpoints dir> -> --resume_from_checkpoint <latest complete checkpoint-N>, if an interrupted run left one
+  # A save cut short (e.g. disk full on 2026-11-10) leaves checkpoint-N with only config.json; skip those.
+  local last=$(for c in $(ls -d $1/checkpoint-* 2>/dev/null | sort -t- -k2 -n); do
+    [[ -f $c/trainer_state.json && -f $c/model.safetensors ]] && echo $c; done | tail -1)
   [[ -n $last ]] && echo "--overwrite_output_dir --resume_from_checkpoint $last"
 }
 test_eval() {  # <model> <trec> <results json>

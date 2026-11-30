@@ -1,0 +1,10 @@
+{
+  "best_checkpoint": "/workspace/SANTA_v2/runs/xml/advtest/mean_p256_b128_s030/finetune/checkpoints/checkpoint-22000",
+  "best_dev_mrr": 0.4676116515957773,
+  "per_checkpoint": {
+    "/workspace/SANTA_v2/runs/xml/advtest/mean_p256_b128_s030/finetune/checkpoints": 0.46627169795925644,
+    "/workspace/SANTA_v2/runs/xml/advtest/mean_p256_b128_s030/finetune/checkpoints/checkpoint-21000": 0.4637971409121143,
+    "/workspace/SANTA_v2/runs/xml/advtest/mean_p256_b128_s030/finetune/checkpoints/checkpoint-22000": 0.4676116515957773,
+    "/workspace/SANTA_v2/runs/xml/advtest/mean_p256_b128_s030/finetune/checkpoints/checkpoint-23000": 0.4656749703816055
+  }
+}

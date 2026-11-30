@@ -1,0 +1,5 @@
+{
+  "eval_mrr": 0.38682784038407514,
+  "trec_save_path": "/workspace/SANTA_v2/runs/xml/advtest/mean_p256_b128_s030/retrieve/test_inference_pretrain.trec",
+  "qrels_path": "/workspace/SANTA_v2/data/xml/retrieval_advtest/advtest/qrels.test.tsv"
+}

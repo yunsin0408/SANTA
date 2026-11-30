@@ -4,7 +4,8 @@
 # Runs (each changes one or two things relative to exp 09 / exp 11; see the table in README.md):
 #   ft_temp005       exp 11 with temperature 0.05                              (vs exp 11: temperature)
 #   mean_p256_b128   exp 09 recipe, p_max_len 256, batch 128                   (vs ft_temp005: pooling + scale)
-#   ft_dot           ft_temp005 with dot-product similarity                    (vs ft_temp005: similarity)
+#   mean_p256_b128_s030  mean_p256_b128 with poincare_scale 0.30 (init radius matched to ft_temp005: pooling only)
+#   ft_dot           ft_temp005 with dot-product similarity                   (vs ft_temp005: similarity)
 #   ft_temp005_hardneg  ft_temp005's pretraining, finetuned with mined hard negatives (vs ft_temp005: negatives)
 #   ft_dot_hardneg      ft_dot's pretraining, finetuned with mined hard negatives     (vs ft_dot: negatives)
 #   ft_b16x8       exp 11, batch 16 x grad-accum 8, temperature $FT_TEMP     (vs exp 11 / ft_temp005: batch)
@@ -34,6 +35,18 @@ done
 exit 1
 EOF
 export A_RETRY
+# Seed replicates: <run>_s<N> = <run> with SEED=N for both stages; a PRETRAIN_FROM inside the case gets the same
+# suffix, so ft_temp005_hardneg_s43 finetunes ft_temp005_s43's pretraining. Results land under the suffixed TAG.
+if [[ $RUN =~ ^(.+)_s([0-9]+)$ ]]; then
+  export SEED=${BASH_REMATCH[2]} SEED_SUFFIX=_s${BASH_REMATCH[2]}; BASE_RUN=${BASH_REMATCH[1]}
+  [[ $BASE_RUN == ft_temp005 || $BASE_RUN == ft_dot || $BASE_RUN == ft_temp005_hardneg || $BASE_RUN == ft_dot_hardneg ]] \
+    || { echo "seed replicates only for ft_temp005 / ft_dot / *_hardneg"; exit 1; }
+  # the case below is written for seed 42; rewrite the TAG / PRETRAIN_FROM it passes
+  A_SEEDED=$A; A=$SANTA/experiments/12_advtest_ablation/.seeded$SEED_SUFFIX.sh
+  printf '#!/bin/bash\nexport TAG=${TAG}%s\n[[ -n ${PRETRAIN_FROM:-} ]] && export PRETRAIN_FROM=${PRETRAIN_FROM}%s\nexec bash %s\n' \
+    "$SEED_SUFFIX" "$SEED_SUFFIX" "$A_SEEDED" > $A
+  RUN=$BASE_RUN
+fi
 case $RUN in
   ft_temp005)      env TAG=$RUN POINCARE_TEMP=0.05 bash $A ;;
   ft_dot)          env TAG=$RUN SIMILARITY=dot POINCARE_TEMP=0.05 bash $A ;;
@@ -41,6 +54,10 @@ case $RUN in
   ft_temp005_hardneg) env TAG=$RUN POINCARE_TEMP=0.05 PRETRAIN_FROM=ft_temp005 HARDNEG=1 GRAD_CKPT=1 bash $A ;;
   ft_dot_hardneg)  env TAG=$RUN SIMILARITY=dot POINCARE_TEMP=0.05 PRETRAIN_FROM=ft_dot HARDNEG=1 GRAD_CKPT=1 bash $A ;;
   mean_p256_b128)  env TAG=$RUN $MEAN PMAX=256 BATCH=128 GRAD_ACCUM=1 bash $A ;;
+  # Measured init norms on CodeSearchNet python: mean-pooled ~2.9 (not 3.5), first-token ~145, so scale 0.25 starts
+  # mean pooling at hyperbolic radius 2*0.25*2.9 = 1.45 vs first-token's 2*0.006*145 = 1.74. 0.30 matches 1.74.
+  # GRAD_CKPT only to share the GPU with the hard-neg runs; it doesn't change the computation.
+  mean_p256_b128_s030) env TAG=$RUN $MEAN POINCARE_SCALE=0.30 PMAX=256 BATCH=128 GRAD_ACCUM=1 GRAD_CKPT=1 bash $A ;;
   ft_b16x8)        env TAG=$RUN POINCARE_TEMP=${FT_TEMP:?set FT_TEMP from ft_temp005 vs exp 11} BATCH=16 GRAD_ACCUM=8 bash $A ;;
   mean_p1024_b128) env TAG=$RUN $MEAN PMAX=1024 BATCH=128 GRAD_ACCUM=1 GRAD_CKPT=1 CSN=$D1024 bash $A ;;
   build1024)
