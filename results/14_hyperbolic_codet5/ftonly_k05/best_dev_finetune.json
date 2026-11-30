@@ -1,0 +1,10 @@
+{
+  "best_checkpoint": "/workspace/SANTA_v2/runs/xml/hyp_codet5/ftonly_k05/finetune/checkpoints",
+  "best_dev_mrr": 0.5269729032835181,
+  "per_checkpoint": {
+    "/workspace/SANTA_v2/runs/xml/hyp_codet5/ftonly_k05/finetune/checkpoints": 0.5269729032835181,
+    "/workspace/SANTA_v2/runs/xml/hyp_codet5/ftonly_k05/finetune/checkpoints/checkpoint-21000": 0.5263177401818856,
+    "/workspace/SANTA_v2/runs/xml/hyp_codet5/ftonly_k05/finetune/checkpoints/checkpoint-22000": 0.5265870440648728,
+    "/workspace/SANTA_v2/runs/xml/hyp_codet5/ftonly_k05/finetune/checkpoints/checkpoint-23000": 0.5263464340516341
+  }
+}

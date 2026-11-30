@@ -1,0 +1,10 @@
+{
+  "best_checkpoint": "/workspace/SANTA_v2/runs/xml/hyp_codet5/full_k05/pretrain/checkpoints/checkpoint-32000",
+  "best_dev_mrr": 0.5383104416951578,
+  "per_checkpoint": {
+    "/workspace/SANTA_v2/runs/xml/hyp_codet5/full_k05/pretrain/checkpoints": 0.5376445519201605,
+    "/workspace/SANTA_v2/runs/xml/hyp_codet5/full_k05/pretrain/checkpoints/checkpoint-31000": 0.5325926924279903,
+    "/workspace/SANTA_v2/runs/xml/hyp_codet5/full_k05/pretrain/checkpoints/checkpoint-32000": 0.5383104416951578,
+    "/workspace/SANTA_v2/runs/xml/hyp_codet5/full_k05/pretrain/checkpoints/checkpoint-33000": 0.5382020125780371
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "eval_mrr": 0.45954157782083155,
+  "trec_save_path": "/workspace/SANTA_v2/runs/xml/hyp_codet5/ftonly_k05/retrieve/test_inference.trec",
+  "qrels_path": "/workspace/SANTA_v2/data/xml/retrieval_advtest/advtest/qrels.test.tsv"
+}

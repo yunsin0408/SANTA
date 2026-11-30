@@ -36,6 +36,19 @@ def poincare_scores(q: Tensor, p: Tensor, eps: float = POINCARE_EPS) -> Tensor:
     return -torch.acosh((1 + 2 * sqdist / denom).clamp(min=1 + 1e-7))
 
 
+def _backbone_class(model_name, model_path, santa_args, hf_kwargs):
+    """(class, hf_kwargs) to load a backbone with. A saved HypT5 checkpoint loads as HypT5; with --hyperbolic, a plain
+    T5 backbone (CodeT5, or a Euclidean SANTA checkpoint) is loaded into HypT5 (exp 14, hyperbolic_t5.py)."""
+    convert = santa_args is not None and getattr(santa_args, "hyperbolic", False)
+    if model_name == "HypT5ForConditionalGeneration" or (convert and model_name == "T5ForConditionalGeneration"):
+        from hyperbolic_t5 import HypT5ForConditionalGeneration, apply_hyp_config
+        if convert:
+            config = hf_kwargs.get("config") or AutoConfig.from_pretrained(model_path)
+            hf_kwargs = {**hf_kwargs, "config": apply_hyp_config(config, santa_args)}
+        return HypT5ForConditionalGeneration, hf_kwargs
+    return getattr(importlib.import_module("transformers"), model_name), hf_kwargs
+
+
 @dataclass
 class DROutput(ModelOutput):
     q_reps: Tensor = None
@@ -254,7 +267,7 @@ class SModel(nn.Module):
             if tied:
                 logger.info(f'loading model weight from {model_name_or_path}')
                 model_name = config["plm_backbone"]["type"]
-                model_class = getattr(importlib.import_module("transformers"), model_name)
+                model_class, hf_kwargs = _backbone_class(model_name, model_name_or_path, santa_args, hf_kwargs)
                 lm_q = lm_p = model_class.from_pretrained(
                     model_name_or_path,
                     **hf_kwargs
@@ -269,7 +282,7 @@ class SModel(nn.Module):
 
                 logger.info(f'loading query model weight from {_qry_model_path}')
                 model_name = config["plm_backbone"]["lm_q_type"]
-                model_class = getattr(importlib.import_module("transformers"), model_name)
+                model_class, _ = _backbone_class(model_name, _qry_model_path, None, {})
                 if os.path.exists(os.path.join(_qry_model_path, "config.json")):
                     logger.info(f'loading query model config from {_qry_model_path}')
                     qry_model_config = AutoConfig.from_pretrained(_qry_model_path)
@@ -281,7 +294,7 @@ class SModel(nn.Module):
 
                 logger.info(f'loading passage model weight from {_psg_model_path}')
                 model_name = config["plm_backbone"]["lm_p_type"]
-                model_class = getattr(importlib.import_module("transformers"), model_name)
+                model_class, _ = _backbone_class(model_name, _psg_model_path, None, {})
                 if os.path.exists(os.path.join(_psg_model_path, "config.json")):
                     logger.info(f'loading passage model config from {_psg_model_path}')
                     psg_model_config = AutoConfig.from_pretrained(_psg_model_path)
@@ -296,7 +309,8 @@ class SModel(nn.Module):
                     head_p = LinearHead.load(_psg_head_path)
         else:  # a Huggingface model
             tied = not model_args.untie_encoder
-            model_class = T5ForConditionalGeneration
+            model_class, hf_kwargs = _backbone_class("T5ForConditionalGeneration", model_name_or_path, santa_args,
+                                                     hf_kwargs)
             lm_q = model_class.from_pretrained(model_name_or_path, **hf_kwargs)
             lm_p = copy.deepcopy(lm_q) if not tied else lm_q
             if model_args.add_linear_head:
