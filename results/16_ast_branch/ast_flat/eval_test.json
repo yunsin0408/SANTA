@@ -1,0 +1,6 @@
+{
+  "eval_mrr": 0.5018753491659035,
+  "n_queries": 19210,
+  "model": "/workspace/SANTA_v2/runs/xml/santa_ft/16_ast_branch/ast_flat/best.pt",
+  "variant": "ast_flat"
+}
