@@ -1,0 +1,9 @@
+{"tokenizer": "subtoken", "vocab": 97184}
+{"stage": "finetune", "epoch": 1, "loss": 3.2888265317869356, "dev_mrr": 0.07338892668485641, "emb_norm_mean": 0.029448477551341057, "emb_norm_max": 0.9973512291908264, "sec": 16.014092922210693}
+{"stage": "finetune", "epoch": 2, "loss": 2.733952862754593, "dev_mrr": 0.05747246742248535, "emb_norm_mean": 0.03366893529891968, "emb_norm_max": 0.9979497790336609, "sec": 16.53532385826111}
+{"stage": "finetune", "epoch": 3, "loss": 2.758234040411099, "dev_mrr": 0.058987073600292206, "emb_norm_mean": 0.03592438995838165, "emb_norm_max": 0.9979504346847534, "sec": 15.704436302185059}
+{"stage": "finetune", "epoch": 4, "loss": 2.7290356757983862, "dev_mrr": 0.057063475251197815, "emb_norm_mean": 0.03784486651420593, "emb_norm_max": 0.9979509115219116, "sec": 15.655627489089966}
+{"stage": "finetune", "epoch": 5, "loss": 2.729169431772702, "dev_mrr": 0.05876316502690315, "emb_norm_mean": 0.0394919216632843, "emb_norm_max": 0.9993125796318054, "sec": 15.036484241485596}
+{"stage": "finetune", "epoch": 6, "loss": 2.7230488929157035, "dev_mrr": 0.05964456498622894, "emb_norm_mean": 0.040898483246564865, "emb_norm_max": 0.9993125200271606, "sec": 16.25495481491089}
+{"stage": "finetune", "epoch": 6, "stopped": "no dev gain for 5 epochs"}
+{"test_mrr": 0.053929366171360016}

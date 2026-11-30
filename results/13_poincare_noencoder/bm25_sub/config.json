@@ -1,0 +1,21 @@
+{
+  "tag": "bm25_sub",
+  "mode": "bm25",
+  "geometry": "poincare",
+  "dim": 768,
+  "temperature": 1.0,
+  "lr": 1.0,
+  "burnin": 500,
+  "burnin_mult": 0.01,
+  "batch": 128,
+  "epochs": 12,
+  "pretrain_epochs": 0,
+  "qlen": 50,
+  "plen": 256,
+  "limit": null,
+  "seed": 42,
+  "tokenizer": "subtoken",
+  "agg": "midpoint",
+  "euclid_dist": "sq",
+  "results_root": "/workspace/SANTA_v2/results/13_poincare_noencoder"
+}

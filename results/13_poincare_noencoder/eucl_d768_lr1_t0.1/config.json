@@ -1,0 +1,18 @@
+{
+  "tag": "eucl_d768_lr1_t0.1",
+  "mode": "bag",
+  "geometry": "euclidean",
+  "dim": 768,
+  "temperature": 0.1,
+  "lr": 1.0,
+  "burnin": 500,
+  "burnin_mult": 0.01,
+  "batch": 128,
+  "epochs": 30,
+  "pretrain_epochs": 0,
+  "qlen": 50,
+  "plen": 256,
+  "limit": null,
+  "seed": 42,
+  "results_root": "/workspace/SANTA_v2/results/13_poincare_noencoder"
+}

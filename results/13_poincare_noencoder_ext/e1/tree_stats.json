@@ -1,0 +1,25 @@
+{
+  "min_df": 20,
+  "max_df_frac": 0.1,
+  "theta": 0.3,
+  "lift": 5.0,
+  "plen": 256,
+  "n_audit": 100,
+  "nodes": 9452,
+  "tokens_with_parent": 6536,
+  "coverage": 0.6915670299439213,
+  "root_children": 2915,
+  "isolated_tokens": 2076,
+  "max_children_non_root": 440,
+  "max_depth": 6,
+  "depth_counts": [
+    1,
+    2915,
+    4591,
+    1564,
+    353,
+    26,
+    2
+  ],
+  "vocab": 97184
+}

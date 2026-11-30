@@ -1,0 +1,6 @@
+{
+  "eval_mrr": 0.05184406414628029,
+  "best_dev_mrr": 0.06829715520143509,
+  "best_epoch": 1,
+  "last_epoch": 6
+}

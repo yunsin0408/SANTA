@@ -1,0 +1,21 @@
+{
+  "tag": "poin_d2_lr3_t0.05_sub",
+  "mode": "bag",
+  "geometry": "poincare",
+  "dim": 2,
+  "temperature": 0.05,
+  "lr": 3.0,
+  "burnin": 500,
+  "burnin_mult": 0.01,
+  "batch": 128,
+  "epochs": 30,
+  "pretrain_epochs": 0,
+  "qlen": 50,
+  "plen": 256,
+  "limit": null,
+  "seed": 42,
+  "tokenizer": "subtoken",
+  "agg": "midpoint",
+  "euclid_dist": "sq",
+  "results_root": "/workspace/SANTA_v2/results/13_poincare_noencoder"
+}
