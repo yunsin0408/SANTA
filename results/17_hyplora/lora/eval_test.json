@@ -1,0 +1,6 @@
+{
+  "eval_mrr": 0.49498548704032375,
+  "n_queries": 19210,
+  "model": "/workspace/SANTA_v2/runs/xml/santa_ft/17_hyplora/lora/best.pt",
+  "variant": "lora"
+}

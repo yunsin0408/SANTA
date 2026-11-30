@@ -1,0 +1,6 @@
+{
+  "eval_mrr": 0.48683187255166976,
+  "n_queries": 19210,
+  "model": "/workspace/SANTA_v2/runs/xml/santa_ft/17_hyplora/hyplora/best.pt",
+  "variant": "hyplora"
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "eval_mrr": 0.5442371581024195,
+    "n_queries": 9604,
+    "step": 0,
+    "tag": "init"
+  },
+  {
+    "eval_mrr": 0.5659813527691226,
+    "n_queries": 9604,
+    "step": 1967,
+    "tag": "epoch1.00"
+  },
+  {
+    "eval_mrr": 0.5507082297485714,
+    "n_queries": 9604,
+    "step": 3934,
+    "tag": "epoch2.00"
+  },
+  {
+    "eval_mrr": 0.540643520093106,
+    "n_queries": 9604,
+    "step": 5901,
+    "tag": "epoch3.00"
+  },
+  {
+    "eval_mrr": 0.5407732896209657,
+    "n_queries": 9604,
+    "step": 7868,
+    "tag": "epoch4.00"
+  },
+  {
+    "eval_mrr": 0.542721434610214,
+    "n_queries": 9604,
+    "step": 9835,
+    "tag": "epoch5.00"
+  },
+  {
+    "eval_mrr": 0.5483310482283993,
+    "n_queries": 9604,
+    "step": 11802,
+    "tag": "epoch6.00"
+  },
+  {
+    "eval_mrr": 0.5469758209037316,
+    "n_queries": 9604,
+    "step": 13769,
+    "tag": "epoch7.00"
+  },
+  {
+    "eval_mrr": 0.5359622459503547,
+    "n_queries": 9604,
+    "step": 15736,
+    "tag": "epoch8.00"
+  },
+  {
+    "eval_mrr": 0.5341823483361055,
+    "n_queries": 9604,
+    "step": 17703,
+    "tag": "epoch9.00"
+  },
+  {
+    "eval_mrr": 0.5390707765362809,
+    "n_queries": 9604,
+    "step": 19670,
+    "tag": "epoch10.00"
+  },
+  {
+    "eval_mrr": 0.5390054608045831,
+    "n_queries": 9604,
+    "step": 21637,
+    "tag": "epoch11.00"
+  },
+  {
+    "eval_mrr": 0.5392502996947359,
+    "n_queries": 9604,
+    "step": 23604,
+    "tag": "epoch12.00"
+  }
+]
