@@ -1,0 +1,1 @@
+RUN=lr2e4 LR_PT=2e-4 LR_FT=4e-5 bs=128 temp=0.05 q/p=50/256 pretrain 10 ep, finetune 12 ep
